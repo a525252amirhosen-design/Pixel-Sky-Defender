@@ -1,4 +1,5 @@
 name: Build Android APK
+# Rebuild after pinning stable Android SDK build-tools
 
 on:
   workflow_dispatch:
