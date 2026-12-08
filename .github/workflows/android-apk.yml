@@ -1,5 +1,4 @@
 name: Build Android APK
-# Rebuild after pinning stable Android SDK build-tools
 
 on:
   workflow_dispatch:
@@ -25,6 +24,16 @@ jobs:
         run: |
           python3 -m pip install --user --upgrade pip
           python3 -m pip install --user buildozer cython==0.29.36
+      - name: Bootstrap Android SDK
+        run: |
+          export PATH="$HOME/.local/bin:$PATH"
+          # First invocation downloads Buildozer's SDK command-line tools.
+          buildozer android debug || true
+          SDK="$HOME/.buildozer/android/platform/android-sdk"
+          SDKMANAGER="$(find "$SDK" -type f -name sdkmanager | head -n 1)"
+          test -n "$SDKMANAGER"
+          yes | "$SDKMANAGER" --sdk_root="$SDK" --licenses
+          "$SDKMANAGER" --sdk_root="$SDK" "platform-tools" "platforms;android-35" "build-tools;35.0.0"
       - name: Build debug APK
         run: |
           export PATH="$HOME/.local/bin:$PATH"
