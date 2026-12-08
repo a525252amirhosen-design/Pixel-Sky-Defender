@@ -10,4 +10,7 @@ orientation = portrait
 fullscreen = 1
 android.permissions = INTERNET
 android.minapi = 23
+android.api = 35
+android.build_tools_version = 35.0.0
+android.ndk = 27b
 android.archs = arm64-v8a, armeabi-v7a
